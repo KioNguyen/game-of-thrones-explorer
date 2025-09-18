@@ -1,0 +1,15 @@
+services:
+  bff:
+    build: ./bff
+    env_file: ./bff/.env
+    environment:
+      - PORT=4000
+    ports: ["4000:4000"]
+  web:
+    build: ./web
+    restart: always
+    env_file: ./web/.env
+    environment:
+      - VITE_API_BASE=/api
+    ports: ["5173:5173"]
+    depends_on: [bff]
